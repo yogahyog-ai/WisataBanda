@@ -1,0 +1,250 @@
+/* Import Font Premium dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary-color: #00a896; /* Hijau Toska Modern */
+    --accent-color: #fca311;  /* Oranye Aksen */
+    --dark-bg: #023047;      /* Biru Gelap Profesional */
+    --light-bg: #f8f9fa;
+    --glass: rgba(255, 255, 255, 0.8);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: #333;
+}
+
+/* --- Navigasi Modern --- */
+header {
+    background: var(--glass);
+    backdrop-filter: blur(10px); /* Efek Blur Kaca */
+    padding: 1.2rem 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--dark-bg);
+}
+
+.logo span { color: var(--primary-color); }
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-bg);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    opacity: 0.8;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+/* --- Hero Section Premium --- */
+.hero {
+    height: 100vh;
+    /* Gunakan kombinasi gradasi agar teks tetap terbaca jelas */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('bg-banda.jpeg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); /* Ukuran teks adaptif */
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 50px; /* Pill shape */
+    font-weight: 600;
+    box-shadow: 0 10px 20px rgba(0, 168, 150, 0.3);
+    transition: 0.4s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0, 168, 150, 0.4);
+}
+
+/* --- Section Destinasi Modern --- */
+.destinasi {
+    padding: 100px 8%;
+}
+
+.destinasi h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 800;
+    color: var(--dark-bg);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-img-container {
+    height: 240px;
+    overflow: hidden;
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.card:hover .card-img-container img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--dark-bg);
+}
+
+.card-content p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* --- WhatsApp Floating Button (Tengah Bawah) --- */
+.wa-float {
+    position: fixed;
+    bottom: 30px;      /* Jarak dari bawah layar */
+    left: 50%;         /* Geser ke tengah horizontal */
+    transform: translateX(-50%); /* Geser balik setengah lebar tombol agar benar-benar di tengah */
+    
+    background-color: #25d366;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Mencegah teks turun ke bawah */
+}
+
+footer {
+    background: #2c3e50; /* Warna biru gelap profesional */
+    padding: 30px 5%;
+    color: #fff;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center; /* Menempatkan di tengah secara horizontal */
+    align-items: center;     /* Menyeimbangkan tinggi teks dan tombol */
+    gap: 20px;               /* Jarak antara teks dan tombol */
+    flex-wrap: wrap;         /* Agar otomatis turun baris jika layar HP sempit */
+}
+
+.wa-footer {
+    background-color: #25d366;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.wa-footer:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+}
+
+.wa-footer img {
+    width: 18px;
+    height: 18px;
+}
+
+/* Responsif untuk layar kecil/HP */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column; /* Teks di atas, tombol di bawah jika layar sempit */
+        text-align: center;
+        gap: 10px;
+    }
+}
